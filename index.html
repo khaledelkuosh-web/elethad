@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة الاتحاد للتجارة والتوريدات</title>
+    <style>
+        :root { --gold: #d4af37; --black: #0a0a0a; --grey: #1a1a1a; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: var(--black); color: #fff; text-align: center; margin: 0; padding-bottom: 20px; }
+        
+        header { background: #000; padding: 15px; border-bottom: 2px solid var(--gold); position: sticky; top: 0; display: flex; justify-content: space-around; align-items: center; z-index: 100; flex-wrap: wrap; gap: 10px; }
+        .logo { color: var(--gold); font-size: 22px; font-weight: bold; }
+        
+        .social-links { display: flex; gap: 15px; align-items: center; }
+        .social-links a { color: #fff; text-decoration: none; font-size: 14px; border: 1px solid var(--gold); padding: 5px 10px; border-radius: 5px; transition: 0.3s; }
+        .social-links a:hover { background: var(--gold); color: #000; }
+
+        .cart-btn { background: var(--gold); color: #000; padding: 10px 20px; border-radius: 5px; cursor: pointer; border: none; font-weight: bold; }
+
+        .sales-info { background: #111; padding: 10px; font-size: 14px; border-bottom: 1px solid #333; color: #ccc; }
+        .sales-info span { color: var(--gold); font-weight: bold; margin: 0 10px; }
+
+        .section-title { color: var(--gold); border-bottom: 1px solid var(--gold); width: fit-content; margin: 30px auto 10px; padding: 0 20px; font-size: 1.3rem; }
+
+        .container { display: flex; flex-wrap: wrap; justify-content: center; padding: 10px; gap: 15px; }
+        .card { background: var(--grey); border: 1px solid var(--gold); padding: 15px; border-radius: 12px; width: 310px; transition: 0.3s; position: relative; }
+        .card:hover { transform: scale(1.02); }
+        h3 { color: var(--gold); margin-top: 0; font-size: 1rem; min-height: 40px; border-bottom: 1px solid #333; padding-bottom: 5px; }
+        
+        .input-group { display: flex; align-items: center; justify-content: center; gap: 5px; margin: 5px 0; }
+        input { padding: 10px; border-radius: 5px; border: 1px solid #444; background: #222; color: #fff; box-sizing: border-box; text-align: center; }
+        .spec-input { width: 95%; }
+        .qty-input { width: 60px; }
+        .unit-label { font-size: 14px; color: var(--gold); font-weight: bold; width: 40px; }
+
+        .add-btn { background: var(--gold); color: #000; border: none; padding: 10px; border-radius: 5px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; }
+
+        #cart-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; color: black; padding: 20px; width: 90%; max-width: 450px; border-radius: 15px; z-index: 1000; border: 5px solid var(--gold); max-height: 85vh; overflow-y: auto; }
+        #overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 999; }
+        
+        .cart-item { border-bottom: 1px solid #ddd; padding: 10px 0; text-align: right; }
+        .item-header { display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+        .remove-link { color: #d9534f; cursor: pointer; font-size: 12px; text-decoration: underline; }
+        
+        .form-input { background: #f4f4f4 !important; color: black !important; border: 1px solid #ccc !important; margin-bottom: 8px; width: 100%; }
+        .send-btn { background: #25d366; color: white; border: none; padding: 15px; width: 100%; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 16px; margin-top: 15px; }
+        
+        footer { margin-top: 50px; padding: 20px; border-top: 1px solid #333; color: #888; font-size: 13px; }
+        .dev-info { color: var(--gold); font-weight: bold; display: block; margin-top: 10px; font-size: 15px; }
+        .dev-social { margin-top: 8px; }
+        .dev-social a { color: #fff; margin: 0 8px; text-decoration: none; font-size: 12px; background: #222; padding: 4px 8px; border-radius: 4px; border: 1px solid #444; }
+        .dev-social a:hover { border-color: var(--gold); color: var(--gold); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">شركة الاتحاد للتجارة والتوريدات</div>
+    <div class="social-links">
+        <a href="https://www.facebook.com/share/15YLyExfxSt/" target="_blank">Facebook</a>
+        <a href="https://www.instagram.com/elethad_for_trade" target="_blank">Instagram</a>
+    </div>
+    <button class="cart-btn" onclick="openModal()">🛒 طلباتك (<span id="count">0</span>)</button>
+</header>
+
+<div class="sales-info">
+    مبيعات: <span>01109289104</span> | إيميل: <span>el.ethad.for.trading@gmail.com</span>
+</div>
+
+<div class="section-title">Cable Tray</div>
+<div class="container">
+    <div class="card"><h3>Cable Tray أسود ساخن</h3><input type="text" id="ct1" class="spec-input" placeholder="المواصفات"><div class="input-group"><input type="number" id="qct1" class="qty-input" value="1"><span class="unit-label">متر</span></div><button class="add-btn" onclick="addItem('Cable Tray أسود ساخن', 'ct1', 'qct1', 'متر')">إضافة للقائمة</button></div>
+    <div class="card"><h3>Cable Tray مجلفن بارد</h3><input type="text" id="ct2" class="spec-input" placeholder="المواصفات"><div class="input-group"><input type="number" id="qct2" class="qty-input" value="1"><span class="unit-label">متر</span></div><button class="add-btn" onclick="addItem('Cable Tray مجلفن بارد', 'ct2', 'qct2', 'متر')">إضافة للقائمة</button></div>
+    <div class="card"><h3>Cable Tray مجلفن ساخن</h3><input type="text" id="ct3" class="spec-input" placeholder="المواصفات"><div class="input-group"><input type="number" id="qct3" class="qty-input" value="1"><span class="unit-label">متر</span></div><button class="add-btn" onclick="addItem('Cable Tray مجلفن ساخن', 'ct3', 'qct3', 'متر')">إضافة للقائمة</button></div>
+</div>
+
+<div class="section-title">Cable Trunk</div>
+<div class="container">
+    <div class="card"><h3>Cable Trunk أسود ساخن</h3><input type="text" id="ck1" class="spec-input" placeholder="المواصفات"><div class="input-group"><input type="number" id="qck1" class="qty-input" value="1"><span class="unit-label">متر</span></div><button class="add-btn" onclick="addItem('Cable Trunk أسود ساخن', 'ck1', 'qck1', 'متر')">إضافة للقائمة</button></div>
+    <div class="card"><h3>Cable Trunk مجلفن بارد</h3><input type="text" id="ck2" class="spec-input" placeholder="المواصفات"><div class="input-group"><input type="number" id="qck2" class="qty-input" value="1"><span class="unit-label">متر</span></div><button class="add-btn" onclick="addItem('Cable Trunk مجلفن بارد', 'ck2', 'qck2', 'متر')">إضافة للقائمة</button></div>
+    <div class="card"><h3>Cable Trunk مجلفن ساخن</h3><input type="text" id="ck3" class="spec-input" placeholder="المواصفات"><div class="input-group"><input type="number" id="qck3" class="qty-input" value="1"><span class="unit-label">متر</span></div><button class="add-btn" onclick="addItem('Cable Trunk مجلفن ساخن', 'ck3', 'qck3', 'متر')">إضافة للقائمة</button></div>
+</div>
+
+<div class="section-title">Cable Ladder</div>
+<div class="container">
+    <div class="card"><h3>Cable Ladder أسود ساخن</h3><input type="text" id="cl1" class="spec-input" placeholder="المواصفات"><div class="input-group"><input type="number" id="qcl1" class="qty-input" value="1"><span class="unit-label">متر</span></div><button class="add-btn" onclick="addItem('Cable Ladder أسود ساخن', 'cl1', 'qcl1', 'متر')">إضافة للقائمة</button></div>
+    <div class="card"><h3>Cable Ladder مجلفن بارد</h3><input type="text" id="cl2" class="spec-input" placeholder="المواصفات"><div class="input-group"><input type="number" id="qcl2" class="qty-input" value="1"><span class="unit-label">متر</span></div><button class="add-btn" onclick="addItem('Cable Ladder مجلفن بارد', 'cl2', 'qcl2', 'متر')">إضافة للقائمة</button></div>
+    <div class="card"><h3>Cable Ladder مجلفن ساخن</h3><input type="text" id="cl3" class="spec-input" placeholder="المواصفات"><div class="input-group"><input type="number" id="qcl3" class="qty-input" value="1"><span class="unit-label">متر</span></div><button class="add-btn" onclick="addItem('Cable Ladder مجلفن ساخن', 'cl3', 'qcl3', 'متر')">إضافة للقائمة</button></div>
+</div>
+
+<div class="section-title">أنظمة كهروميكانيكية</div>
+<div class="container">
+    <div class="card"><h3>بوابات أمنية وليزر</h3><input type="text" id="s4" class="spec-input" placeholder="المواصفات"><div class="input-group"><input type="number" id="q4" class="qty-input" value="1"><span class="unit-label">قطعة</span></div><button class="add-btn" onclick="addItem('بوابات ليزر', 's4', 'q4', 'قطعة')">إضافة للقائمة</button></div>
+    <div class="card"><h3>كابلات كهربائية</h3><input type="text" id="s5" class="spec-input" placeholder="النوع"><div class="input-group"><input type="number" id="q5" class="qty-input" value="1"><span class="unit-label">قطعة</span></div><button class="add-btn" onclick="addItem('كابلات كهربائية', 's5', 'q5', 'قطعة')">إضافة للقائمة</button></div>
+</div>
+
+<div class="section-title">زوايا ومواسير</div>
+<div class="container">
+    <div class="card"><h3>زوايا أسود ساخن</h3><input type="text" id="s6" class="spec-input" placeholder="المقاس"><div class="input-group"><input type="number" id="q6" class="qty-input" value="1"><span class="unit-label">قطعة</span></div><button class="add-btn" onclick="addItem('زوايا أسود ساخن', 's6', 'q6', 'قطعة')">إضافة للقائمة</button></div>
+    <div class="card"><h3>زوايا مجلفن بارد</h3><input type="text" id="s7" class="spec-input" placeholder="المقاس"><div class="input-group"><input type="number" id="q7" class="qty-input" value="1"><span class="unit-label">قطعة</span></div><button class="add-btn" onclick="addItem('زوايا مجلفن بارد', 's7', 'q7', 'قطعة')">إضافة للقائمة</button></div>
+    <div class="card"><h3>زوايا مجلفن ساخن</h3><input type="text" id="s8" class="spec-input" placeholder="المقاس"><div class="input-group"><input type="number" id="q8" class="qty-input" value="1"><span class="unit-label">قطعة</span></div><button class="add-btn" onclick="addItem('زوايا مجلفن ساخن', 's8', 'q8', 'قطعة')">إضافة للقائمة</button></div>
+    <div class="card"><h3>مواسير أسود ساخن</h3><input type="text" id="s9" class="spec-input" placeholder="القطر"><div class="input-group"><input type="number" id="q9" class="qty-input" value="1"><span class="unit-label">قطعة</span></div><button class="add-btn" onclick="addItem('مواسير أسود ساخن', 's9', 'q9', 'قطعة')">إضافة للقائمة</button></div>
+    <div class="card"><h3>مواسير مجلفن بارد</h3><input type="text" id="s10" class="spec-input" placeholder="القطر"><div class="input-group"><input type="number" id="q10" class="qty-input" value="1"><span class="unit-label">قطعة</span></div><button class="add-btn" onclick="addItem('مواسير مجلفن بارد', 's10', 'q10', 'قطعة')">إضافة للقائمة</button></div>
+    <div class="card"><h3>مواسير مجلفن ساخن</h3><input type="text" id="s11" class="spec-input" placeholder="القطر"><div class="input-group"><input type="number" id="q11" class="qty-input" value="1"><span class="unit-label">قطعة</span></div><button class="add-btn" onclick="addItem('مواسير مجلفن ساخن', 's11', 'q11', 'قطعة')">إضافة للقائمة</button></div>
+</div>
+
+<div class="section-title">أخرى</div>
+<div class="container">
+    <div class="card"><h3>ديكورات وتجهيزات</h3><input type="text" id="dn" class="spec-input" placeholder="النوع"><input type="text" id="ds" class="spec-input" placeholder="المقاسات"><div class="input-group"><input type="number" id="dq" class="qty-input" value="1"><span class="unit-label">قطعة</span></div><button class="add-btn" onclick="addDecor()">إضافة للقائمة</button></div>
+</div>
+
+<div id="overlay" onclick="closeModal()"></div>
+<div id="cart-modal">
+    <h3 style="color: #000; border-bottom: 2px solid var(--gold); padding-bottom: 10px;">قائمة طلب عرض السعر</h3>
+    <div id="items-list">القائمة فارغة</div>
+    <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
+        <input type="text" id="uName" class="form-input" placeholder="اسم العميل (مطلوب)">
+        <input type="text" id="uComp" class="form-input" placeholder="اسم الشركة">
+        <input type="tel" id="uPhone" class="form-input" placeholder="رقم الهاتف (مطلوب)">
+        <input type="email" id="uMail" class="form-input" placeholder="البريد الإلكتروني">
+    </div>
+    <button class="send-btn" onclick="sendWhatsApp()">إرسال طلب عرض السعر واتساب ✅</button>
+    <button onclick="closeModal()" style="width:100%; border:none; padding:10px; cursor:pointer; margin-top:5px;">إغلاق</button>
+</div>
+
+<footer>
+    <div>جميع الحقوق محفوظة لشركة الاتحاد للتجارة والتوريدات &copy; 2026</div>
+    <div class="dev-info">
+        تم الإنشاء بواسطة ENG/ Khaled Elkuosh
+        <div class="dev-social">
+            <a href="https://www.facebook.com/share/1C5ZFkd5Yu/" target="_blank">Facebook </a>
+            <a href="https://www.instagram.com/khaled_elkuosh" target="_blank">Instagram </a>
+            <span style="color:#d4af37; font-size:12px;">| 01507422088</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    var cart = [];
+    var adminPhone = "201109289104";
+
+    function addItem(name, sId, qId, unit) {
+        var size = document.getElementById(sId).value;
+        var qty = document.getElementById(qId).value;
+        if(size.trim() === "") { alert("برجاء إدخال المواصفات"); return; }
+        cart.push({ name: name, size: size, qty: qty, unit: unit });
+        updateUI();
+        alert("تمت إضافة " + name);
+    }
+
+    function addDecor() {
+        var name = document.getElementById('dn').value;
+        var size = document.getElementById('ds').value;
+        var qty = document.getElementById('dq').value;
+        if(name.trim() === "") { alert("أدخل نوع الديكور"); return; }
+        cart.push({ name: "ديكور: " + name, size: size || "حسب الطلب", qty: qty, unit: "قطعة" });
+        updateUI();
+        alert("تمت إضافة الديكور");
+    }
+
+    function removeItem(index) { cart.splice(index, 1); updateUI(); }
+    function editQty(index, newVal) { if(newVal > 0) { cart[index].qty = newVal; } }
+
+    function updateUI() {
+        document.getElementById('count').innerText = cart.length;
+        var listDiv = document.getElementById('items-list');
+        if(cart.length === 0) { listDiv.innerHTML = "القائمة فارغة حالياً"; return; }
+        var html = "";
+        cart.forEach((item, i) => {
+            html += `<div class="cart-item"><div class="item-header"><span>${i+1}- ${item.name}</span><span class="remove-link" onclick="removeItem(${i})">إزالة</span></div>
+                <div style="font-size:13px; color:#555; margin-top:5px;">المواصفات: ${item.size} | الكمية: <input type="number" value="${item.qty}" style="width:50px; text-align:center;" onchange="editQty(${i}, this.value)"> ${item.unit}</div></div>`;
+        });
+        listDiv.innerHTML = html;
+    }
+
+    function openModal() { updateUI(); document.getElementById('cart-modal').style.display='block'; document.getElementById('overlay').style.display='block'; }
+    function closeModal() { document.getElementById('cart-modal').style.display='none'; document.getElementById('overlay').style.display='none'; }
+
+    function sendWhatsApp() {
+        var n = document.getElementById('uName').value, c = document.getElementById('uComp').value, p = document.getElementById('uPhone').value, e = document.getElementById('uMail').value;
+        if(cart.length === 0 || !n || !p) { alert("أكمل البيانات المطلوبة"); return; }
+        var msg = `📝 *طلب عرض سعر جديد - شركة الاتحاد*\n\n👤 *العميل:* ${n}\n🏢 *الشركة:* ${c || '---'}\n📞 *الهاتف:* ${p}\n📧 *الإيميل:* ${e || '---'}\n\n*الأصناف المطلوبة:*\n--------------------------\n`;
+        cart.forEach((item, i) => { msg += `${i+1}- ${item.name}\n   المواصفات: ${item.size}\n   الكمية: ${item.qty} ${item.unit}\n\n`; });
+        window.open("https://wa.me/" + adminPhone + "?text=" + encodeURIComponent(msg), '_blank');
+    }
+</script>
+
+</body>
+</html>
